@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rapidín</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #ff4757;
+            margin-bottom: 20px;
+        }
+
+        /* Pantalla de Login */
+        .login-screen input {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Botones */
+        .btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .btn:hover {
+            background-color: #e84118;
+        }
+
+        /* Pantalla de Menú (Oculta al principio) */
+        .menu-screen {
+            display: none;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-menu {
+            background-color: #2ed573;
+        }
+
+        .btn-menu:hover {
+            background-color: #26af5f;
+        }
+
+        .error-message {
+            color: #ff4757;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="loginScreen" class="login-screen">
+            <h1>El Rapidín</h1>
+            <p>Introduce tu código de acceso para continuar:</p>
+            <input type="text" id="accessCode" placeholder="Código de acceso">
+            <button class="btn" onclick="verificarCodigo()">Ingresar</button>
+            <p id="errorMessage" class="error-message">Código incorrecto. Inténtalo de nuevo.</p>
+        </div>
+
+        <div id="menuScreen" class="menu-screen">
+            <h1>El Rapidín</h1>
+            <p>¿Qué se te antoja pedir hoy?</p>
+            
+            <div class="menu-buttons">
+                <button class="btn btn-menu" onclick="hacerPedido('Taquería')">🌮 Taquería</button>
+                <button class="btn btn-menu" onclick="hacerPedido('Piczería')">🍕 Piczería</button>
+                <button class="btn btn-menu" onclick="hacerPedido('OXXO')">🏪 OXXO</button>
+                <button class="btn btn-menu" onclick="hacerPedido('Antojitos Mexicanos')">🫔 Antojitos Mexicanos</button>
+                <button class="btn btn-menu" onclick="hacerPedido('Hacer un pedido general')">📦 Hacer un pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function verificarCodigo() {
+            const codigoIngresado = document.getElementById('accessCode').value.trim();
+            const codigoCorrecto = "NAJV2028";
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Validamos si el código es correcto (sin importar mayúsculas/minúsculas)
+            if (codigoIngresado.toUpperCase() === codigoCorrecto) {
+                // Ocultamos la pantalla de login y mostramos el menú
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('menuScreen').style.display = 'block';
+            } else {
+                // Mostramos el mensaje de error
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function hacerPedido(opcion) {
+            // Acción que se ejecuta al presionar cualquiera de los 5 botones
+            alert("Has seleccionado la opción: " + opcion + ". ¡Tu pedido está en camino!");
+        }
+    </script>
+
+</body>
+</html>
